@@ -4,6 +4,11 @@ import (
 	"log"
     "time"
     "github.com/gin-gonic/gin"
+
+	swaggerFiles "github.com/swaggo/files"
+    ginSwagger "github.com/swaggo/gin-swagger"
+
+	_ "ab_fastapi_gin/docs"
 )
 
 type LogEntry struct {
@@ -74,25 +79,67 @@ func LoggerMiddleware() gin.HandlerFunc {
             method, path, GetStatusColor(statusCode), statusCode, latency)
     }
 }
+
+// PingHandler godoc
+// @Summary      Проверка доступности
+// @Description  Возвращает pong если сервер работает
+// @Tags         Health
+// @Produce      json
+// @Success      200  {object}  map[string]string
+// @Router       /ping [get]
+func PingHandler(c *gin.Context) {
+    c.JSON(200, gin.H{"message": "pong"})
+}
+
+// GetUserHandler godoc
+// @Summary      Получить пользователя
+// @Description  Возвращает пользователя по ID
+// @Tags         Users
+// @Produce      json
+// @Param        id   path      int  true  "ID пользователя"
+// @Success      200  {object}  map[string]interface{}
+// @Failure      400  {string}  string  "Неверный ID"
+// @Router       /users/{id} [get]
+func GetUserHandler(c *gin.Context) {
+    id := c.Param("id")
+    c.JSON(200, gin.H{"user_id": id, "name": "John"})
+}
+
+// CreateUserHandler godoc
+// @Summary      Создать пользователя
+// @Description  Создает нового пользователя
+// @Tags         Users
+// @Accept       json
+// @Produce      json
+// @Success      201  {object}  map[string]string
+// @Router       /users [post]
+func CreateUserHandler(c *gin.Context) {
+    c.JSON(201, gin.H{"status": "created"})
+}
+
+// @title           Go/Gin API
+// @version         1.0
+// @description     API для сравнения производительности с FastAPI
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name    Твое имя
+// @contact.email   your@email.com
+
+// @host            localhost:8080
+// @BasePath        /
+
+// @schemes         http
 func main() {
     r := gin.New()
 
 	r.Use(LoggerMiddleware())
-    
     r.Use(gin.Recovery())
+
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
     
-    r.GET("/ping", func(c *gin.Context) {
-        c.JSON(200, gin.H{"message": "pong"})
-    })
-    
-    r.GET("/users/:id", func(c *gin.Context) {
-        id := c.Param("id")
-        c.JSON(200, gin.H{"user_id": id, "name": "John"})
-    })
-    
-    r.POST("/users", func(c *gin.Context) {
-        c.JSON(201, gin.H{"status": "created"})
-    })
+    r.GET("/ping", PingHandler)
+    r.GET("/users/:id", GetUserHandler)
+    r.POST("/users", CreateUserHandler)
     
     r.Run(":8080")
 }

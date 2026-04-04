@@ -1,0 +1,70 @@
+basePath: /
+host: localhost:8080
+info:
+  contact:
+    email: your@email.com
+    name: Твое имя
+  description: API для сравнения производительности с FastAPI
+  termsOfService: http://swagger.io/terms/
+  title: Go/Gin API
+  version: "1.0"
+paths:
+  /ping:
+    get:
+      description: Возвращает pong если сервер работает
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Проверка доступности
+      tags:
+      - Health
+  /users:
+    post:
+      consumes:
+      - application/json
+      description: Создает нового пользователя
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Создать пользователя
+      tags:
+      - Users
+  /users/{id}:
+    get:
+      description: Возвращает пользователя по ID
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Неверный ID
+          schema:
+            type: string
+      summary: Получить пользователя
+      tags:
+      - Users
+schemes:
+- http
+swagger: "2.0"
