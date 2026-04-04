@@ -35,6 +35,7 @@
 ```bash
 cd go_logger_middleware
 go run main.go
+```
 
 Сервер запустится на порту 8080.
 Доступные эндпоинты:
@@ -48,6 +49,7 @@ POST /users — создание пользователя
 cd ab_fastapi_gin
 pip install uvicorn fastapi # Установка uvicorn (если ещё не установлен)
 uvicorn main:app --port 8081
+```
 
 Сервер запустится на порту 8081.
 Доступные эндпоинты:
@@ -60,6 +62,7 @@ POST /users — создание пользователя
 ```bash
 cd ab_fastapi_gin
 go run main.go
+```
 
 Сервер запустится на порту 8080.
 
@@ -132,11 +135,12 @@ Keep-Alive	Включён (-k)
 #### Linux (Ubuntu/Debian)
 ```bash
 sudo apt-get install apache2-utils
+```
 
 #### macOS
 brew install httpd
 
-###Запуск ab
+### Запуск ab
 1. В отдельных терминалах запустите GIN-сервер и FastAPI-сервер(см. пункт Запуск проектов)
 2. В командной строке перейдите в директорию, в которой находится ab.exe
 3. Наберите команду: ab -k -c 100 -n 10000 http://localhost:8080/ping
