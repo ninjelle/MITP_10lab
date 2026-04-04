@@ -38,7 +38,6 @@ func FormatEndLog(method, path string, statusCode int, latency time.Duration) st
 }
 
 func logStartLine(method, path, clientIP, userAgent string) string {
-    // Возвращаем строку, а не вызываем log.Printf
     return "→ [START] " + method + " " + path + " | IP: " + clientIP + " | UA: " + userAgent
 }
 
